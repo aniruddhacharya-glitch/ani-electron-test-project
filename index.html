@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
+  <title>Electron Sentry Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Electron Sentry Demo</h1>
+  <p class="subtitle">Test Sentry features across the renderer and main processes. Check DevTools console and your Sentry dashboard.</p>
+
+  <div class="columns">
+    <!-- Renderer process -->
+    <div class="panel">
+      <h2>Renderer Process</h2>
+      <button id="btn-renderer-capture">captureException()</button>
+      <button id="btn-renderer-message">captureMessage()</button>
+      <button id="btn-renderer-user">setUser()</button>
+      <button id="btn-renderer-breadcrumb">addBreadcrumb()</button>
+      <button id="btn-renderer-transaction">startInactiveSpan() / span.end()</button>
+      <button id="btn-renderer-promise" class="danger">Unhandled Promise Rejection</button>
+      <button id="btn-renderer-error" class="danger">throw (unhandled error)</button>
+    </div>
+
+    <!-- Main process -->
+    <div class="panel main">
+      <h2>Main Process (via IPC)</h2>
+      <button id="btn-main-capture">captureException()</button>
+      <button id="btn-main-message">captureMessage()</button>
+      <button id="btn-main-user">setUser()</button>
+      <button id="btn-main-breadcrumb">addBreadcrumb()</button>
+      <button id="btn-main-transaction">startInactiveSpan() / span.end()</button>
+      <button id="btn-main-error" class="danger">throw (crash main process)</button>
+    </div>
+  </div>
+
+  <div id="log-panel">
+    <h2>Activity Log</h2>
+    <div id="log"><div>Ready. Click a button above to test.</div></div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
